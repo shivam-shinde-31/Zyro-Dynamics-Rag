@@ -1,5 +1,7 @@
 import os
-import streamlit as st
+import streamlit as st 
+from dotenv import load_dotenv
+load_dotenv()
 
 st.set_page_config(page_title="Zyro Dynamics HR Help Desk", page_icon="💬")
 
