@@ -38,8 +38,9 @@ from langsmith import traceable
 # ---------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = next(
-    (os.path.join(BASE_DIR, d) for d in ["data", "zyro-dynamics-data"]
-     if os.path.isdir(os.path.join(BASE_DIR, d))),
+    (os.path.join(BASE_DIR, d) for d in os.listdir(BASE_DIR)
+     if d.lower() in ("data", "zyro-dynamics-data")
+     and os.path.isdir(os.path.join(BASE_DIR, d))),
     os.path.join(BASE_DIR, "data"),
 )
 
