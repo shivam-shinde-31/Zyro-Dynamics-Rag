@@ -108,7 +108,7 @@ def build_pipeline():
     vectorstore = FAISS.from_documents(chunks, embedding_model)
     retriever = vectorstore.as_retriever(
         search_type="mmr",
-        search_kwargs={"k": 8, "fetch_k": 30, "lambda_mult": 0.7},
+        search_kwargs={"k": 12, "fetch_k": 40, "lambda_mult": 0.8},
     )
 
     guard_llm = ChatGroq(model=LLM_MODEL, temperature=0)
